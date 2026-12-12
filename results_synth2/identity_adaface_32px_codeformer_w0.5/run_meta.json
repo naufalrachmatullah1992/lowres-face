@@ -1,0 +1,40 @@
+{
+  "config": {
+    "checkpoint": "models/adaface_ir101_webface4m/adaface_ir101_webface4m.pth",
+    "backbone": "adaface_ir101",
+    "recognizer_name": "adaface_frozen",
+    "unrestored_probe": "synth2_cond/32px/index__none",
+    "restored_probe": "synth2_cond/32px/index__codeformer_w0.5",
+    "unrestored_gallery": null,
+    "restored_gallery": null,
+    "gt_dir": "synth2/gt112",
+    "per_probe_u": null,
+    "per_probe_r": null,
+    "iqa": null,
+    "out": "results_synth2/identity_adaface_32px_codeformer_w0.5",
+    "device": "cuda"
+  },
+  "argv": [
+    "07_identity_analysis.py",
+    "--checkpoint",
+    "models/adaface_ir101_webface4m/adaface_ir101_webface4m.pth",
+    "--backbone",
+    "adaface_ir101",
+    "--recognizer-name",
+    "adaface_frozen",
+    "--unrestored-probe",
+    "synth2_cond/32px/index__none",
+    "--restored-probe",
+    "synth2_cond/32px/index__codeformer_w0.5",
+    "--gt-dir",
+    "synth2/gt112",
+    "--out",
+    "results_synth2/identity_adaface_32px_codeformer_w0.5"
+  ],
+  "git_hash": null,
+  "python": "3.9.13 (main, Aug 25 2022, 23:26:10) \n[GCC 11.2.0]",
+  "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA RTX 6000 Ada Generation"
+}

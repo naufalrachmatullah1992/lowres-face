@@ -1,0 +1,14 @@
+{
+  "train_images": 7031,
+  "train_identities": 2313,
+  "val_images": 773,
+  "val_identities": 257,
+  "probe_images": 3728,
+  "probe_identities": 2563,
+  "gallery_match_images": 4443,
+  "gallery_match_identities": 2569,
+  "gallery_distractor_images": 153428,
+  "val_frac": 0.1,
+  "seed": 0,
+  "note": "Accuracies must be multiples of 100/probe_images; verify reported values against this."
+}

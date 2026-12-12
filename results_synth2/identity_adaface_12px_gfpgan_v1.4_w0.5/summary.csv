@@ -1,0 +1,10 @@
+,0
+recognizer,adaface_frozen
+n_images,2000
+drift_cos_mean,0.16597992181777954
+drift_cos_std,0.07220332324504852
+drift_cos_p05,0.05267100986093283
+unrestored_IDS_mean,0.12175055593252182
+unrestored_Deg_mean,82.9845199584961
+restored_IDS_mean,0.07656610757112503
+restored_Deg_mean,85.59558868408203

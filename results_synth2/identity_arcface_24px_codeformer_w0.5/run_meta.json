@@ -1,0 +1,40 @@
+{
+  "config": {
+    "checkpoint": "models/ms1mv3_arcface_r50_fp16.pth",
+    "backbone": "r50",
+    "recognizer_name": "arcface_frozen",
+    "unrestored_probe": "synth2_cond/24px/index__none",
+    "restored_probe": "synth2_cond/24px/index__codeformer_w0.5",
+    "unrestored_gallery": null,
+    "restored_gallery": null,
+    "gt_dir": "synth2/gt112",
+    "per_probe_u": null,
+    "per_probe_r": null,
+    "iqa": null,
+    "out": "results_synth2/identity_arcface_24px_codeformer_w0.5",
+    "device": "cuda"
+  },
+  "argv": [
+    "07_identity_analysis.py",
+    "--checkpoint",
+    "models/ms1mv3_arcface_r50_fp16.pth",
+    "--backbone",
+    "r50",
+    "--recognizer-name",
+    "arcface_frozen",
+    "--unrestored-probe",
+    "synth2_cond/24px/index__none",
+    "--restored-probe",
+    "synth2_cond/24px/index__codeformer_w0.5",
+    "--gt-dir",
+    "synth2/gt112",
+    "--out",
+    "results_synth2/identity_arcface_24px_codeformer_w0.5"
+  ],
+  "git_hash": null,
+  "python": "3.9.13 (main, Aug 25 2022, 23:26:10) \n[GCC 11.2.0]",
+  "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA RTX 6000 Ada Generation"
+}

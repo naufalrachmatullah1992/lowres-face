@@ -1,0 +1,27 @@
+# Scenario 7 : a standard ArcFace fine-tuning recipe, unrestored training data.
+name: S7_std
+backbone: r50
+pretrained: models/ms1mv3_arcface_r50_fp16.pth
+embedding_dim: 512
+margin_m: 0.5
+margin_s: 64.0
+optimizer: sgd
+lr_backbone: 0.01
+lr_head: 0.1
+momentum: 0.9
+weight_decay: 0.0005
+lr_schedule: cosine
+warmup_epochs: 1
+epochs: 40
+batch_size: 64
+freeze_bn: false
+freeze_layers: []
+augment:
+  hflip: true
+input_size: 112
+normalisation: "(x-127.5)/127.5"
+fp16: false
+checkpoint_selection: best_val_rank1
+val_metric: rank1
+train_condition: unrestored
+seeds: [0, 1, 2, 3, 4]

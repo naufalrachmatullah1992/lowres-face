@@ -1,0 +1,10 @@
+,0
+recognizer,arcface_ms1mv3_r50_frozen
+n_images,2000
+drift_cos_mean,0.4222196042537689
+drift_cos_std,0.11710237711668015
+drift_cos_p05,0.22772679775953292
+unrestored_IDS_mean,0.3863357603549957
+unrestored_Deg_mean,66.97601318359375
+restored_IDS_mean,0.21520595252513885
+restored_Deg_mean,77.45233154296875

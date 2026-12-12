@@ -1,0 +1,53 @@
+{
+  "config": {
+    "lfw_dir": "datasets/lfw_original/lfw",
+    "n_ident": 1000,
+    "sizes": [
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "sigma": [
+      0.2,
+      3.0
+    ],
+    "noise": [
+      0.0,
+      15.0
+    ],
+    "jpeg": [
+      60,
+      100
+    ],
+    "seed": 1,
+    "out": "synth2_d1"
+  },
+  "argv": [
+    "08b_synth_lfw_ffhq.py",
+    "--lfw-dir",
+    "datasets/lfw_original/lfw",
+    "--n-ident",
+    "1000",
+    "--sizes",
+    "8",
+    "12",
+    "16",
+    "24",
+    "32",
+    "--out",
+    "synth2_d1",
+    "--seed",
+    "1"
+  ],
+  "git_hash": null,
+  "python": "3.9.13 (main, Aug 25 2022, 23:26:10) \n[GCC 11.2.0]",
+  "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA RTX 6000 Ada Generation",
+  "n_images": 2000,
+  "n_identities": 1000,
+  "frame": "FFHQ 512 template; GT112 = fixed FFHQ\u2192ArcFace warp"
+}

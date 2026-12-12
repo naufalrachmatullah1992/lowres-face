@@ -1,0 +1,61 @@
+{
+  "config": {
+    "dirs": [
+      "synth2_cond/8px/index__none",
+      "synth2_cond/8px/index__gfpgan_v1.4_w0.5",
+      "synth2_cond/8px/index__codeformer_w0.5",
+      "synth2_cond/8px/index__realesrgan"
+    ],
+    "gt": "synth2/gt112",
+    "nr": [
+      "niqe",
+      "musiq"
+    ],
+    "fr": [
+      "psnr",
+      "ssim",
+      "lpips"
+    ],
+    "fid_ref": null,
+    "eval_size": 112,
+    "interp": "bicubic",
+    "out": "results_synth2/iqa_synth_8px",
+    "device": "cuda"
+  },
+  "argv": [
+    "06_iqa_metrics.py",
+    "--dirs",
+    "synth2_cond/8px/index__none",
+    "synth2_cond/8px/index__gfpgan_v1.4_w0.5",
+    "synth2_cond/8px/index__codeformer_w0.5",
+    "synth2_cond/8px/index__realesrgan",
+    "--gt",
+    "synth2/gt112",
+    "--nr",
+    "niqe",
+    "musiq",
+    "--fr",
+    "psnr",
+    "ssim",
+    "lpips",
+    "--eval-size",
+    "112",
+    "--out",
+    "results_synth2/iqa_synth_8px"
+  ],
+  "git_hash": null,
+  "python": "3.9.13 (main, Aug 25 2022, 23:26:10) \n[GCC 11.2.0]",
+  "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA RTX 6000 Ada Generation",
+  "lower_better": [
+    "brisque",
+    "dists",
+    "fid",
+    "kid",
+    "lpips",
+    "niqe",
+    "pi"
+  ]
+}

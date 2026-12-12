@@ -1,0 +1,62 @@
+{
+  "config": {
+    "models": [
+      "arcface_frozen:r50:models/ms1mv3_arcface_r50_fp16.pth",
+      "adaface_frozen:adaface_ir101:models/adaface_ir101_webface4m/adaface_ir101_webface4m.pth",
+      "S7_std_lmk_seed0:r50:runs_lmk/S7_std/seed0/best.pth",
+      "S7_std_lmk_seed1:r50:runs_lmk/S7_std/seed1/best.pth",
+      "S7_std_lmk_seed2:r50:runs_lmk/S7_std/seed2/best.pth",
+      "S7_std_lmk_seed3:r50:runs_lmk/S7_std/seed3/best.pth",
+      "S7_std_lmk_seed4:r50:runs_lmk/S7_std/seed4/best.pth"
+    ],
+    "cond_root": "conditions_lmk",
+    "gallery_split": "gallery",
+    "restorers": [
+      "gfpgan_v1.4_w0.5",
+      "codeformer_w0.5",
+      "realesrgan"
+    ],
+    "out": "results_factorial",
+    "emb_cache": "emb_cache",
+    "identity_tags": [
+      "arcface_frozen",
+      "adaface_frozen"
+    ],
+    "n_impostor": 500,
+    "n_boot": 300,
+    "workers": 6,
+    "device": "cuda"
+  },
+  "argv": [
+    "13_factorial_probe_gallery.py",
+    "--cond-root",
+    "conditions_lmk",
+    "--restorers",
+    "gfpgan_v1.4_w0.5",
+    "codeformer_w0.5",
+    "realesrgan",
+    "--models",
+    "arcface_frozen:r50:models/ms1mv3_arcface_r50_fp16.pth",
+    "adaface_frozen:adaface_ir101:models/adaface_ir101_webface4m/adaface_ir101_webface4m.pth",
+    "S7_std_lmk_seed0:r50:runs_lmk/S7_std/seed0/best.pth",
+    "S7_std_lmk_seed1:r50:runs_lmk/S7_std/seed1/best.pth",
+    "S7_std_lmk_seed2:r50:runs_lmk/S7_std/seed2/best.pth",
+    "S7_std_lmk_seed3:r50:runs_lmk/S7_std/seed3/best.pth",
+    "S7_std_lmk_seed4:r50:runs_lmk/S7_std/seed4/best.pth",
+    "--identity-tags",
+    "arcface_frozen",
+    "adaface_frozen",
+    "--n-impostor",
+    "500",
+    "--n-boot",
+    "300",
+    "--out",
+    "results_factorial"
+  ],
+  "git_hash": null,
+  "python": "3.9.13 (main, Aug 25 2022, 23:26:10) \n[GCC 11.2.0]",
+  "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA RTX 6000 Ada Generation"
+}

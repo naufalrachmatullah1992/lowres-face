@@ -1,0 +1,16 @@
+condition,vs,metric,n,delta_mean,better,wilcoxon_p,p_holm
+index__gfpgan_v1.4_w0.5,8px__lr,niqe,2000,-6.244381003234596,lower,0.0,0.0
+index__gfpgan_v1.4_w0.5,8px__lr,musiq,2000,32.070183892250064,higher,0.0,0.0
+index__gfpgan_v1.4_w0.5,8px__lr,psnr,2000,-1.080314968585968,higher,0.0,0.0
+index__gfpgan_v1.4_w0.5,8px__lr,ssim,2000,-0.08365501412063579,higher,0.0,0.0
+index__gfpgan_v1.4_w0.5,8px__lr,lpips,2000,-0.3614891980290413,lower,0.0,0.0
+index__codeformer_w0.5,8px__lr,niqe,2000,-2.8856264291427083,lower,5.322409168081287e-290,1.0644818336162575e-289
+index__codeformer_w0.5,8px__lr,musiq,2000,19.880115744113922,higher,0.0,0.0
+index__codeformer_w0.5,8px__lr,psnr,2000,-0.5128086729049682,higher,0.0,0.0
+index__codeformer_w0.5,8px__lr,ssim,2000,-0.06255700240864068,higher,0.0,0.0
+index__codeformer_w0.5,8px__lr,lpips,2000,-0.19671076226979495,lower,0.0,0.0
+index__realesrgan,8px__lr,niqe,2000,-5.966467423882981,lower,0.0,0.0
+index__realesrgan,8px__lr,musiq,2000,-1.0146793384552002,higher,2.39824484617039e-128,2.39824484617039e-128
+index__realesrgan,8px__lr,psnr,2000,-1.8905143327713012,higher,0.0,0.0
+index__realesrgan,8px__lr,ssim,2000,-0.06835129624859657,higher,2.1839137886382797e-291,6.55174136591484e-291
+index__realesrgan,8px__lr,lpips,2000,-0.1768724771887064,lower,0.0,0.0

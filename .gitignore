@@ -1,0 +1,23 @@
+# data, weights and generated images are not part of the repository
+__pycache__/
+*.pyc
+/datasets/
+/models/
+/CodeFormer/
+/gfpgan/
+/emb_cache/
+/logs/
+/figures*/
+/smoke/
+/conditions/
+/conditions_aligned/
+/conditions_lmk/*
+!/conditions_lmk/_landmarks/
+/synth2_cond*/
+/synth_cond/
+*.pth
+*.pt
+*.safetensors
+*.npy
+*.png
+*.jpg

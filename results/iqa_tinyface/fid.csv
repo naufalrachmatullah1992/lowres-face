@@ -1,0 +1,5 @@
+condition,fid
+probe__none,230.4664022460399
+probe__gfpgan_v1.4_w0.5,88.63879957725442
+probe__codeformer_w0.5,97.21354076115341
+probe__realesrgan,100.21507186022237

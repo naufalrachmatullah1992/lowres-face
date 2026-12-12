@@ -1,0 +1,26 @@
+{
+  "config": {
+    "root": "datasets/tinyface",
+    "out": "splits",
+    "val_frac": 0.1,
+    "seed": 0,
+    "id_regex": "^(\\d+)_"
+  },
+  "argv": [
+    "01_make_splits.py",
+    "--root",
+    "datasets/tinyface",
+    "--out",
+    "splits",
+    "--val-frac",
+    "0.10",
+    "--seed",
+    "0"
+  ],
+  "git_hash": null,
+  "python": "3.9.13 (main, Aug 25 2022, 23:26:10) \n[GCC 11.2.0]",
+  "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA RTX 6000 Ada Generation"
+}

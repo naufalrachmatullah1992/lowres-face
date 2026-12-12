@@ -1,0 +1,15 @@
+torch>=2.0
+torchvision
+numpy
+pandas
+scipy
+statsmodels
+scikit-learn
+opencv-python
+pyyaml
+tqdm
+pyiqa                 # NIQE, BRISQUE, MUSIQ, MANIQA, CLIP-IQA, PSNR, SSIM, LPIPS, FID
+facenet-pytorch       # MTCNN detection/alignment with explicit min_face_size
+gfpgan                # GFPGANer
+realesrgan            # RealESRGANer
+# CodeFormer is not on PyPI: clone https://github.com/sczhou/CodeFormer and set CODEFORMER_ROOT

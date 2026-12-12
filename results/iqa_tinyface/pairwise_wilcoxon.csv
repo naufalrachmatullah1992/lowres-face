@@ -1,0 +1,13 @@
+condition,vs,metric,n,delta_mean,better,wilcoxon_p,p_holm
+probe__gfpgan_v1.4_w0.5,probe__none,niqe,3728,-0.9471971960208233,lower,7.513694003362697e-140,7.513694003362697e-140
+probe__gfpgan_v1.4_w0.5,probe__none,brisque,3728,-39.004746715398305,lower,0.0,0.0
+probe__gfpgan_v1.4_w0.5,probe__none,musiq,3728,29.514947258351697,higher,0.0,0.0
+probe__gfpgan_v1.4_w0.5,probe__none,clipiqa,3728,0.32687091739256685,higher,0.0,0.0
+probe__codeformer_w0.5,probe__none,niqe,3728,-1.1915576460111148,lower,0.0,0.0
+probe__codeformer_w0.5,probe__none,brisque,3728,-44.758778306036035,lower,0.0,0.0
+probe__codeformer_w0.5,probe__none,musiq,3728,18.83133073963321,higher,0.0,0.0
+probe__codeformer_w0.5,probe__none,clipiqa,3728,0.21816557415365342,higher,0.0,0.0
+probe__realesrgan,probe__none,niqe,3728,-1.9090992398731976,lower,0.0,0.0
+probe__realesrgan,probe__none,brisque,3728,-32.51861012340104,lower,0.0,0.0
+probe__realesrgan,probe__none,musiq,3728,12.422865836149633,higher,0.0,0.0
+probe__realesrgan,probe__none,clipiqa,3728,0.0897199981486177,higher,7.204190925950411e-271,1.4408381851900823e-270
