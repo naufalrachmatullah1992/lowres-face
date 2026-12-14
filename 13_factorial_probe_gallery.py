@@ -36,6 +36,7 @@ import torch.nn.functional as F
 from sklearn.metrics import roc_curve
 from torch.utils.data import DataLoader, Dataset
 
+from common.arcface import cosine_matrix
 from common.io_utils import append_results_row, read_rgb, write_run_meta
 from common.iresnet import get_backbone
 
@@ -63,11 +64,17 @@ def load_images(cond_dir, workers=6):
 
 
 @torch.no_grad()
-def embed_array(net, arr, device, bs=512):
+def embed_array(net, arr, device, bs=256):
+    """L2-normalised embeddings, bit-identical to common.arcface.extract_embeddings as called by 04_eval_identification.py.
+
+    The pixels are normalised on the CPU exactly as in common.io_utils.to_tensor_arcface, and the batch is a contiguous
+    NCHW tensor of the same batch size (256).  This matters: normalising on the GPU differs from the CPU in the last bit
+    for some pixels, and the TF32 convolutions that PyTorch enables by default on recent GPUs amplify that to ~2e-4 in the
+    embedding, which is enough to change the rank of one or two near-tied probes per evaluation."""
     out = []
     for i in range(0, len(arr), bs):
-        x = torch.from_numpy(arr[i:i + bs]).to(device).permute(0, 3, 1, 2).contiguous().float()
-        e = net((x - 127.5) / 127.5)
+        t = torch.from_numpy(arr[i:i + bs]).permute(0, 3, 1, 2).contiguous().float()
+        e = net(((t - 127.5) / 127.5).to(device))
         if isinstance(e, (tuple, list)):
             e = e[0]
         out.append(F.normalize(e).cpu())
@@ -81,21 +88,24 @@ def load_model(backbone, ckpt, device):
     return net.eval()
 
 
-def sims_matrix(ep, eg, device, chunk=1024):
-    """(n_probe, n_gallery) float32 on CPU, computed on the GPU in chunks."""
-    g = torch.from_numpy(eg).to(device).T; out = []
-    for i in range(0, len(ep), chunk):
-        out.append((torch.from_numpy(ep[i:i + chunk]).to(device) @ g).cpu())
-    return torch.cat(out).numpy()
+def sims_matrix(ep, eg, device=None):
+    """(n_probe, n_gallery) float32 cosine similarities, computed as in 04_eval_identification.py (CPU, one product)."""
+    return cosine_matrix(ep, eg)
 
 
 def ranks_from_sims(sims, pid, gid, gmask=None):
-    """1-based rank of the best-scoring gallery entry with the probe's identity (ties counted against the probe)."""
+    """1-based rank of the best-scoring gallery entry with the probe's identity, identical to
+    common.arcface.rank_of_true_identity: the number of gallery entries with a strictly higher score plus one; if another
+    identity ties exactly with the best mate, the order of the tied entries is that of np.argsort, as in the main
+    evaluation."""
     if gmask is not None:
         sims, gid = sims[:, gmask], gid[gmask]
     same = pid[:, None] == gid[None, :]
     s_true = np.where(same, sims, -np.inf).max(1)
     r = 1 + (sims > s_true[:, None]).sum(1)
+    tied = ((sims == s_true[:, None]) & ~same).any(1) & np.isfinite(s_true)
+    for i in np.nonzero(tied)[0]:
+        r[i] = np.nonzero(gid[np.argsort(-sims[i])] == pid[i])[0][0] + 1
     r[~np.isfinite(s_true)] = np.iinfo(np.int32).max
     return r
 
@@ -150,7 +160,11 @@ def main():
     ap.add_argument("--gallery-split", default="gallery")
     ap.add_argument("--restorers", nargs="+", required=True)
     ap.add_argument("--out", default="results_factorial")
-    ap.add_argument("--emb-cache", default="emb_cache", help="fp16 embeddings per (tag, condition); reused across runs")
+    ap.add_argument("--emb-cache", default="emb_cache_exact", help="embeddings per (tag, condition); reused across runs")
+    ap.add_argument("--emb-dtype", default="float32", choices=["float32", "float16"],
+                    help="precision of the cached embeddings. float32 (default) reproduces 04_eval_identification.py exactly; "
+                         "float16 (used for the first revision round) halves the cache size but can change the rank of "
+                         "near-tied probes")
     ap.add_argument("--identity-tags", nargs="*", default=[])
     ap.add_argument("--n-impostor", type=int, default=500)
     ap.add_argument("--n-boot", type=int, default=300)
@@ -175,7 +189,7 @@ def main():
         man2, arr = load_images(root / cond, args.workers); assert (man2.image_id.values == man.image_id.values).all()
         for t, b, c in todo:
             net = load_model(b, c, dev); t0 = time.time()
-            np.save(cached(t, cond), embed_array(net, arr, dev).astype(np.float16))
+            np.save(cached(t, cond), embed_array(net, arr, dev).astype(args.emb_dtype))
             print(f"  embedded {cond} with {t} in {time.time()-t0:.0f}s", flush=True)
             del net; torch.cuda.empty_cache()
         del arr

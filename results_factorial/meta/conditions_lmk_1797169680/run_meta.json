@@ -16,8 +16,9 @@
       "codeformer_w0.5",
       "realesrgan"
     ],
-    "out": "results_factorial",
-    "emb_cache": "emb_cache",
+    "out": "results_factorial_exact_lmk",
+    "emb_cache": "emb_cache_exact",
+    "emb_dtype": "float32",
     "identity_tags": [
       "arcface_frozen",
       "adaface_frozen"
@@ -51,7 +52,9 @@
     "--n-boot",
     "300",
     "--out",
-    "results_factorial"
+    "results_factorial_exact_lmk",
+    "--emb-cache",
+    "emb_cache_exact"
   ],
   "git_hash": null,
   "python": "3.9.13 (main, Aug 25 2022, 23:26:10) \n[GCC 11.2.0]",

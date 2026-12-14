@@ -7,20 +7,17 @@
       "S7_std_seed1:r50:runs/S7_std/seed1/best.pth",
       "S7_std_seed2:r50:runs/S7_std/seed2/best.pth",
       "S7_std_seed3:r50:runs/S7_std/seed3/best.pth",
-      "S7_std_seed4:r50:runs/S7_std/seed4/best.pth",
-      "S2_lr0.06_seed0:r50:runs/S2_lr0.06/seed0/best.pth",
-      "S2_lr0.06_seed1:r50:runs/S2_lr0.06/seed1/best.pth",
-      "S2_lr0.06_seed2:r50:runs/S2_lr0.06/seed2/best.pth",
-      "S2_lr0.06_seed3:r50:runs/S2_lr0.06/seed3/best.pth",
-      "S2_lr0.06_seed4:r50:runs/S2_lr0.06/seed4/best.pth"
+      "S7_std_seed4:r50:runs/S7_std/seed4/best.pth"
     ],
     "cond_root": "conditions",
     "gallery_split": "gallery",
     "restorers": [
-      "gfpgan_v1.4_w0.5"
+      "codeformer_w0.5",
+      "realesrgan"
     ],
-    "out": "results_factorial",
-    "emb_cache": "emb_cache",
+    "out": "results_factorial_exact",
+    "emb_cache": "emb_cache_exact",
+    "emb_dtype": "float32",
     "identity_tags": [],
     "n_impostor": 500,
     "n_boot": 300,
@@ -32,7 +29,8 @@
     "--cond-root",
     "conditions",
     "--restorers",
-    "gfpgan_v1.4_w0.5",
+    "codeformer_w0.5",
+    "realesrgan",
     "--models",
     "arcface_frozen:r50:models/ms1mv3_arcface_r50_fp16.pth",
     "adaface_frozen:adaface_ir101:models/adaface_ir101_webface4m/adaface_ir101_webface4m.pth",
@@ -41,13 +39,10 @@
     "S7_std_seed2:r50:runs/S7_std/seed2/best.pth",
     "S7_std_seed3:r50:runs/S7_std/seed3/best.pth",
     "S7_std_seed4:r50:runs/S7_std/seed4/best.pth",
-    "S2_lr0.06_seed0:r50:runs/S2_lr0.06/seed0/best.pth",
-    "S2_lr0.06_seed1:r50:runs/S2_lr0.06/seed1/best.pth",
-    "S2_lr0.06_seed2:r50:runs/S2_lr0.06/seed2/best.pth",
-    "S2_lr0.06_seed3:r50:runs/S2_lr0.06/seed3/best.pth",
-    "S2_lr0.06_seed4:r50:runs/S2_lr0.06/seed4/best.pth",
     "--out",
-    "results_factorial"
+    "results_factorial_exact",
+    "--emb-cache",
+    "emb_cache_exact"
   ],
   "git_hash": null,
   "python": "3.9.13 (main, Aug 25 2022, 23:26:10) \n[GCC 11.2.0]",

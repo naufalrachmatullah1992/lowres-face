@@ -1,0 +1,5 @@
+cond_root,condition,n_pairs,n_pixel_identical,mean_abs_diff,max_abs_diff
+conditions,none,149,149,0.0,0.0
+conditions,gfpgan_v1.4_w0.5,149,0,1.2538488235059124,2.421688988095238
+conditions,codeformer_w0.5,149,149,0.0,0.0
+conditions,realesrgan,149,149,0.0,0.0
